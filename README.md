@@ -82,7 +82,7 @@ projects in the same portfolio are case libraries and review corpora,
 not a substitute for this argument:
 
 - [lean4-analysis-formalization](https://github.com/pavanamthomas/lean4-analysis-formalization)
-- [lean4-ai-formalization-review](https://github.com/pavanamthomas/lean4-ai-formalization-review)
+- [lean4-formalization-review](https://github.com/pavanamthomas/lean4-formalization-review)
 - [lean4-formalization-faithfulness](https://github.com/pavanamthomas/lean4-formalization-faithfulness)
 - [lean4-proof-engineering](https://github.com/pavanamthomas/lean4-proof-engineering)
 - [lean4-automation-debugging](https://github.com/pavanamthomas/lean4-automation-debugging)
