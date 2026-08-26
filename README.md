@@ -1,27 +1,17 @@
 # lean4-mean-value-theorems
 
-A Lean 4 + mathlib reconstruction of three named calculus theorems:
-Rolle's theorem, Lagrange's mean value theorem, and Cauchy's mean
-value theorem.
+Rolle, Lagrange, and Cauchy, reconstructed from the extreme value theorem and Fermat's interior-extremum lemma rather than restated as mathlib one-liners.
 
-The proofs are compiled. The repository does not use `sorry`, `admit`,
-or custom axioms.
+mathlib already has `exists_hasDerivAt_eq_zero`, `exists_hasDerivAt_eq_slope`, and `exists_ratio_hasDerivAt_eq_ratio_slope`. The point of this repository is the classical argument:
 
-## Purpose
-
-mathlib already contains these results
-(`exists_hasDerivAt_eq_zero`, `exists_hasDerivAt_eq_slope`,
-`exists_ratio_hasDerivAt_eq_ratio_slope`). This project does not
-restate them as one-liners. It records the classical argument:
-
-1. a continuous function on `[a, b]` with equal endpoint values has an
-   interior local extremum (extreme value theorem plus a neighbourhood
-   argument);
+1. a continuous function on `[a, b]` with equal endpoint values has an interior local extremum (EVT plus a neighbourhood argument);
 2. at an interior local extremum the derivative vanishes (Fermat);
-3. an affine correction reduces Lagrange's theorem to Rolle;
-4. a bilinear combination reduces Cauchy's theorem to Rolle.
+3. an affine correction reduces Lagrange to Rolle;
+4. a bilinear combination reduces Cauchy to Rolle.
 
-The reconstruction is the point of the repository.
+The proofs are compiled. No `sorry`, `admit`, or custom axioms.
+
+Step 1 is written out in `exists_isLocalExtr_of_eq_ends`. Step 2 uses mathlib's `IsLocalExtr.hasDerivAt_eq_zero`; Fermat's lemma itself is not reconstructed here.
 
 ## Theorems
 
@@ -35,11 +25,10 @@ The reconstruction is the point of the repository.
 
 Cauchy is stated in product form
 `f' c * (g b - g a) = g' c * (f b - f a)`,
-so the argument does not require `g' c ≠ 0`.
+so the argument does not require `g' c ≠ 0`. The quotient form
+`f' c / g' c = (f b - f a) / (g b - g a)` is not recorded as a separate theorem.
 
-## Environment
-
-Pinned in this repository, matching the rest of the Lean 4 portfolio:
+## Toolchain
 
 | Item | Value |
 | --- | --- |
@@ -47,7 +36,7 @@ Pinned in this repository, matching the rest of the Lean 4 portfolio:
 | mathlib tag | `v4.33.0` (`lakefile.toml`) |
 | mathlib revision | `db584cd6d46c92f209a44c0f1c829460d327499d` (`lake-manifest.json`) |
 
-## Repository architecture
+## Layout
 
 ```
 MeanValueTheorems.lean              root import
@@ -56,10 +45,10 @@ MeanValueTheorems/
   Lagrange.lean                     Lagrange MVT and x² specialization
   Cauchy.lean                       Cauchy MVT
 scripts/                            local build and placeholder checks
-.github/workflows/ci.yml            GitHub Actions
+.github/workflows/ci.yml
 ```
 
-## How to build
+## Build
 
 Requires `elan` ([Lean installation](https://lean-lang.org/install/)).
 
@@ -68,22 +57,4 @@ lake exe cache get
 lake build
 ```
 
-`lake exe cache get` downloads precompiled mathlib oleans. Without it,
-`lake build` will compile mathlib from source.
-
-```bash
-bash scripts/build_and_check.sh
-```
-
-## Related repositories
-
-This is a named-theorem development. The other Lean 4 + mathlib
-projects in the same portfolio are case libraries and review corpora,
-not a substitute for this argument:
-
-- [lean4-analysis-formalization](https://github.com/pavanamthomas/lean4-analysis-formalization)
-- [lean4-formalization-review](https://github.com/pavanamthomas/lean4-formalization-review)
-- [lean4-formalization-faithfulness](https://github.com/pavanamthomas/lean4-formalization-faithfulness)
-- [lean4-proof-engineering](https://github.com/pavanamthomas/lean4-proof-engineering)
-- [lean4-automation-debugging](https://github.com/pavanamthomas/lean4-automation-debugging)
-- [lean4-optimization-economics](https://github.com/pavanamthomas/lean4-optimization-economics)
+Without the cache, `lake build` compiles mathlib from source. Helper: `bash scripts/build_and_check.sh`.
